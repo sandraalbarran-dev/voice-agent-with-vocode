@@ -1,10 +1,10 @@
-# 🤖 Voice Bot
+# Voice Agent
 
-Voice Bot Server is an opinionated version of Vocode Telephony Server with FastAPI - Deepgram, OpenAI, and ElevenLabs are used here to achieve a realistic sounding agent. This project enables you to build and deploy conversational AI agents that can handle inbound and outbound phone calls for various use cases such as information collection, appointment scheduling, sales, customer support, and more.
+Voice agent Server is an opinionated version of Vocode Telephony Server with FastAPI - Deepgram, OpenAI, and ElevenLabs are used here to achieve a realistic sounding agent. This project enables you to build and deploy conversational AI agents that can handle inbound and outbound phone calls for various use cases such as information collection, appointment scheduling, sales, customer support, and more.
 
 ## 🌟 Overview
 
-Voice Bot leverages the power of Vocode to support using AI agents with inbound and outbound phone calls. Users can create their own custom agents and integrate them seamlessly into their telephony systems.
+Voice agent leverages the power of Vocode to support using AI agents with inbound and outbound phone calls. Users can create their own custom agents and integrate them seamlessly into their telephony systems.
 
 ## 📋 Requirements
 
@@ -32,10 +32,10 @@ Note: Ngrok or Cloudflare Tunnels are not required for deployment but can be use
 
 ## 📊 Metrics
 
-The Voice Bot now includes Prometheus metrics for monitoring session activity:
+The Voice agent now includes Prometheus metrics for monitoring session activity:
 
-- `voicebot_session_count`: A counter that tracks the total number of sessions started.
-- `voicebot_active_sessions`: A gauge that shows the current number of active sessions.
+- `voiceagent_session_count`: A counter that tracks the total number of sessions started.
+- `voiceagent_active_sessions`: A gauge that shows the current number of active sessions.
 
 These metrics are exposed on port 8000 and can be scraped by a Prometheus server.
 
@@ -88,7 +88,7 @@ The TelephonyServer is responsible for receiving and making phone calls. The ser
 
 ## ⚙️ Configuration
 
-Both the `OutboundCall` (in `outbound_call.py`) and `InboundCallConfig` (in `inbound.py`) classes can accept a `TranscriberConfig`, `AgentConfig`, or `SynthesizerConfig`. 
+agenth the `OutboundCall` (in `outbound_call.py`) and `InboundCallConfig` (in `inbound.py`) classes can accept a `TranscriberConfig`, `AgentConfig`, or `SynthesizerConfig`. 
 
 ### 🎙️ Transcriber
 The default transcriber is Deepgram
@@ -108,8 +108,8 @@ The default synthesizer is ElevenLabs
 
 1. Clone the repository and navigate to the project directory:
    ```
-   git clone https://github.com/Agentic-Insights/voice-bot
-   cd voice-bot
+   git clone https://github.com/Agentic-Insights/voice-agent
+   cd voice-agent
    ```
 
 2. Create a `my-values.yaml` file in the project root with your specific configuration:
@@ -129,7 +129,7 @@ The default synthesizer is ElevenLabs
 
 3. Install the Helm chart:
    ```
-   helm install voice-bot ./kubernetes/voice-bot-helm/voice-bot -f my-values.yaml
+   helm install voice-agent ./kubernetes/voice-agent-helm/voice-agent -f my-values.yaml
    ```
 
 4. Check the status of your deployment:
@@ -141,7 +141,7 @@ The default synthesizer is ElevenLabs
 5. To access your application, set up port-forwarding:
    ```
    k8s-port-forward.bat
-   (TODO does not work) kubectl port-forward service/voice-bot 6000:3000 (/TODO)
+   (TODO does not work) kubectl port-forward service/voice-agent 6000:3000 (/TODO)
    ```
    Your application should now be accessible at `http://localhost:6000`.
 
@@ -150,28 +150,28 @@ The default synthesizer is ElevenLabs
 To update your deployment after making changes:
 
 ```
-helm upgrade voice-bot ./kubernetes/voice-bot-helm/voice-bot -f my-values.yaml
+helm upgrade voice-agent ./kubernetes/voice-agent-helm/voice-agent -f my-values.yaml
 ```
 
 ### Uninstalling the Deployment
 
-To remove the Voice Bot Server from your cluster:
+To remove the Voice agent Server from your cluster:
 
 ```
-helm uninstall voice-bot
+helm uninstall voice-agent
 ```
 
 ### Troubleshooting
 
 - If you encounter issues, check the logs of your pods:
   ```
-  kubectl logs deployment/voice-bot
+  kubectl logs deployment/voice-agent
   ```
 
 - For more detailed information about your deployment:
   ```
-  kubectl describe deployment voice-bot
-  kubectl describe service voice-bot
+  kubectl describe deployment voice-agent
+  kubectl describe service voice-agent
   ```
 
-Remember to update your Twilio webhook URL to point to your new Kubernetes-hosted Voice Bot Server.
+Remember to update your Twilio webhook URL to point to your new Kubernetes-hosted Voice agent Server.
